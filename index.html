@@ -232,11 +232,12 @@
     function submitServicePw() {
       var svc = SERVICES.find(function(x) { return x.id === activeServiceId; });
       if (!svc) return;
-      var val = document.getElementById('pw-modal-input').value;
+      var val = document.getElementById('pw-modal-input').value.trim();
       if (val === svc.pw) {
         var targetUrl = svc.url;
         closeServiceModal();
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        // 팝업 차단을 우회하여 현재 창에서 즉시 이동
+        window.location.href = targetUrl;
       } else {
         document.getElementById('pw-modal-error').classList.remove('hidden');
         document.getElementById('pw-modal-input').value = '';
